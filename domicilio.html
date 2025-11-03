@@ -1,0 +1,357 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Imperial Cargo Express - Entrega a Domicilio</title>
+  <!-- Bootstrap -->
+   <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB" crossorigin="anonymous">
+  <!-- <link href="node_modules/bootstrap/dist/css/bootstrap.min.css" rel="stylesheet"> -->
+  <!-- Font Awesome -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <!-- Leaflet CSS -->
+  <link rel="stylesheet" href="https://unpkg.com/leaflet/dist/leaflet.css" />
+  
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+
+  <style>
+    :root {
+      --color-azul: #004080;
+      --color-naranja: #ff8000;
+      --color-gris-claro: #ffe797;
+      --color-blanco: #ffffff;
+    }
+
+    body {
+      font-family: 'Roboto', Arial, sans-serif;
+      background-color: var(--color-gris-claro);
+    }
+
+    /* Navbar */
+    .bg-azul { background-color: var(--color-azul) !important; }
+    .text-naranja { color: var(--color-naranja) !important; }
+    .navbar .nav-link { color: var(--color-blanco) !important; transition: 0.3s; }
+    .navbar .nav-link:hover,
+    .navbar .nav-link.active { color: var(--color-naranja) !important; }
+
+    /* Hero */
+    .hero {
+      height: 70vh;
+      background: url('assets/img/hero-domicilio.jpg') center/cover no-repeat;
+      position: relative;
+    }
+    .hero::before {
+      content: "";
+      position: absolute;
+      top: 0; left: 0;
+      width: 100%; height: 100%;
+      background: rgba(0,0,0,0.5);
+    }
+    .hero .text-white { position: relative; z-index: 1; }
+
+    /* Botones */
+    .btn-naranja {
+      background-color: var(--color-naranja);
+      border: none;
+      transition: background 0.3s;
+    }
+    .btn-naranja:hover { background-color: #e67300; }
+
+    /* Footer */
+    footer a:hover { color: var(--color-naranja) !important; }
+  </style>
+</head>
+<body>
+
+<nav class="navbar navbar-expand-lg navbar-dark bg-azul shadow fixed-top">
+  <!-- NAVBAR -->
+  <nav class="navbar navbar-expand-lg navbar-dark bg-azul shadow">
+    <div class="container">
+      <a class="navbar-brand d-flex align-items-center fw-bold text-naranja" href="index.html">
+        <img src="imagen/logo.jpg" alt="Logo Imperial Cargo Express" width="60" height="60" class="me-2 rounded-circle">
+        Imperial Cargo Express
+      </a>
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+      <div class="collapse navbar-collapse" id="navbarNav">
+        <ul class="navbar-nav ms-auto">
+          <li class="nav-item"><a class="nav-link" href="index.html">Inicio</a></li>
+          <li class="nav-item"><a class="nav-link" href="envios.html">Envío de Encomiendas</a></li>
+          <li class="nav-item"><a class="nav-link" href="buses.html">Transporte de Pasajeros</a></li>
+          <li class="nav-item"><a class="nav-link active" href="domicilio.html">Entrega a Domicilio</a></li>
+          <li class="nav-item"><a class="nav-link" href="index.html#contacto">Contacto</a></li>
+        </ul>
+      </div>
+    </div>
+  </nav>
+</nav>
+
+  <!-- HERO DOMICILIO -->
+  <section class="hero text-center d-flex align-items-center justify-content-center">
+    <div class="text-white">
+      <h1 class="fw-bold">Entrega a Domicilio</h1>
+      <p class="lead">Encomiendas nacionales e internacionales directo a tu hogar</p>
+      <a href="#formulario" class="btn btn-naranja btn-lg">Solicita tu envío</a>
+    </div>
+  </section>
+
+  <main class="container my-5">
+        <!-- TARIFAS -->
+    <section id="tarifas" class="mb-5">
+      <h2 class="text-center text-azul fw-bold mb-4">Tarifas de Envío a Domicilio</h2>
+      <div class="table-responsive">
+        <table class="table table-bordered text-center">
+          <thead class="bg-naranja text-white">
+            <tr>
+              <th>Tramo</th>
+              <th>Pequeño (0-2 kg)</th>
+              <th>Mediano (2-5 kg)</th>
+              <th>Grande (5-10 kg)</th>
+              <th>Extra (+10 kg)</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>Dentro de la Ciudad</td>
+              <td>20 Bs.</td><td>30 Bs.</td><td>50 Bs.</td><td>70 Bs.</td>
+            </tr>
+            <tr>
+              <td>Interdepartamental</td>
+              <td>40 Bs.</td><td>60 Bs.</td><td>90 Bs.</td><td>120 Bs.</td>
+            </tr>
+            <tr>
+              <td>Internacional</td>
+              <td>150 Bs.</td><td>200 Bs.</td><td>300 Bs.</td><td>400 Bs.</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- MAPA -->
+    <section id="mapa" class="mb-5">
+      <h2 class="text-center text-azul fw-bold mb-4">Ubicaciones de Nuestras Oficinas</h2>
+      <div id="map" style="height: 400px; border-radius: 10px;"></div>
+    </section>
+
+    <!-- FORMULARIO DE ENTREGA -->
+<section id="formulario" class="mb-5">
+  <h2 class="text-center text-azul fw-bold mb-4">Solicitar Entrega</h2>
+
+  <!-- Mensaje de error -->
+  <div id="mensajeError" style="display:none;" class="alert alert-danger text-center fw-bold"></div>
+
+  <form id="formEntrega" class="p-4 border rounded bg-white shadow">
+    <div class="mb-3">
+      <label for="recogida" class="form-label">Lugar de Recogida del Paquete</label>
+      <input type="text" id="recogida" class="form-control" placeholder="Dirección o empresa de recogida">
+    </div>
+    <div class="mb-3">
+      <label for="destinatario" class="form-label">Nombre del Destinatario</label>
+      <input type="text" id="destinatario" class="form-control" placeholder="Nombre completo">
+    </div>
+    <div class="mb-3">
+      <label for="tipoEntrega" class="form-label">Tipo de Entrega</label>
+      <select id="tipoEntrega" class="form-select">
+        <option value="">Seleccione una opción</option>
+        <option value="domicilio">Entrega a domicilio</option>
+        <option value="oficina">Recoger en oficina</option>
+      </select>
+    </div>
+    <div class="mb-3">
+      <label for="direccionEntrega" class="form-label">Dirección de Entrega (si aplica)</label>
+      <input type="text" id="direccionEntrega" class="form-control" placeholder="Dirección completa">
+    </div>
+    <div class="mb-3">
+      <label for="peso" class="form-label">Peso del Paquete (kg)</label>
+      <input type="number" id="peso" step="0.1" class="form-control" placeholder="Ejemplo: 2.5">
+    </div>
+    <div class="mb-3">
+      <label for="tamano" class="form-label">Tamaño</label>
+      <select id="tamano" class="form-select">
+        <option value="">Seleccione un tamaño</option>
+        <option value="pequeno">Pequeño</option>
+        <option value="mediano">Mediano</option>
+        <option value="grande">Grande</option>
+        <option value="extra">Extra Grande</option>
+      </select>
+    </div>
+
+    <!-- Tipo de pago -->
+    <div class="mb-3">
+      <label for="tipoPago" class="form-label">Tipo de Pago</label>
+      <select id="tipoPago" class="form-select" onchange="mostrarCamposPago()">
+        <option value="" selected disabled>Seleccione tipo de pago</option>
+        <option value="tarjeta">Tarjeta de Débito/Crédito</option>
+        <option value="qr">Pago por QR</option>
+      </select>
+    </div>
+
+    <!-- Pago con tarjeta -->
+    <div id="pagoTarjeta" style="display:none;">
+      <div class="mb-3">
+        <label for="numeroTarjeta" class="form-label">Número de Tarjeta</label>
+        <input type="text" id="numeroTarjeta" class="form-control" placeholder="16 dígitos sin espacios">
+      </div>
+      <div class="mb-3">
+        <label for="nombreTarjeta" class="form-label">Nombre en la Tarjeta</label>
+        <input type="text" id="nombreTarjeta" class="form-control" placeholder="Nombre completo">
+      </div>
+      <div class="row">
+        <div class="col-md-6 mb-3">
+          <label for="fechaExp" class="form-label">Fecha de Expiración</label>
+          <input type="month" id="fechaExp" class="form-control">
+        </div>
+        <div class="col-md-6 mb-3">
+          <label for="cvv" class="form-label">CVV</label>
+          <input type="text" id="cvv" class="form-control" maxlength="3" placeholder="XXX">
+        </div>
+      </div>
+    </div>
+
+    <!-- Pago QR -->
+    <div id="pagoQR" style="display:none;" class="text-center">
+      <p>Escanee el siguiente código QR para realizar su pago:</p>
+      <img src="imagen/qr.jpg" alt="Código QR" class="img-fluid" style="max-width:200px;">
+    </div>
+
+    <button type="submit" class="btn btn-naranja text-white w-100">Solicitar Envío</button>
+  </form>
+</section>
+
+<!-- Librería jsPDF -->
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+
+<script>
+function mostrarCamposPago() {
+  const tipo = document.getElementById('tipoPago').value;
+  document.getElementById('pagoTarjeta').style.display = (tipo === 'tarjeta') ? 'block' : 'none';
+  document.getElementById('pagoQR').style.display     = (tipo === 'qr')     ? 'block' : 'none';
+}
+
+document.getElementById('formEntrega').addEventListener('submit', function(e){
+  e.preventDefault();
+  const errorDiv = document.getElementById('mensajeError');
+  errorDiv.style.display = 'none';
+  errorDiv.textContent   = "";
+
+  const recogida  = document.getElementById('recogida').value.trim();
+  const destinatario = document.getElementById('destinatario').value.trim();
+  const tipoEntrega = document.getElementById('tipoEntrega').value;
+  const direccionEntrega = document.getElementById('direccionEntrega').value.trim();
+  const peso      = document.getElementById('peso').value.trim();
+  const tamano    = document.getElementById('tamano').value;
+  const tipoPago  = document.getElementById('tipoPago').value;
+
+  if (!recogida || !destinatario || !tipoEntrega || !peso || !tamano || !tipoPago) {
+    errorDiv.textContent = "❌ ERROR. NECESITA LLENAR TODOS LOS DATOS EN EL FORMULARIO";
+    errorDiv.style.display = 'block';
+    return;
+  }
+
+  if (tipoPago === "tarjeta") {
+    const numeroTarjeta = document.getElementById('numeroTarjeta').value.trim();
+    const nombreTarjeta = document.getElementById('nombreTarjeta').value.trim();
+    const fechaExp      = document.getElementById('fechaExp').value.trim();
+    const cvv           = document.getElementById('cvv').value.trim();
+
+    if (!numeroTarjeta || !nombreTarjeta || !fechaExp || !cvv) {
+      errorDiv.textContent = "❌ ERROR. NECESITA LLENAR TODOS LOS DATOS DE LA TARJETA";
+      errorDiv.style.display = 'block';
+      return;
+    }
+    if (!/^\d{16}$/.test(numeroTarjeta)) {
+      errorDiv.textContent = "❌ ERROR. El número de tarjeta debe tener 16 dígitos";
+      errorDiv.style.display = 'block';
+      return;
+    }
+    if (!/^\d{3}$/.test(cvv)) {
+      errorDiv.textContent = "❌ ERROR. El CVV debe tener 3 dígitos";
+      errorDiv.style.display = 'block';
+      return;
+    }
+  }
+
+  // Crear PDF solo si pasa todas las validaciones
+  const { jsPDF } = window.jspdf;
+  const doc = new jsPDF();
+  doc.setFontSize(16);
+  doc.text("SOLICITUD DE ENTREGA", 20, 20);
+  doc.setFontSize(12);
+  doc.text(`Fecha de operación: ${new Date().toLocaleString()}`, 20, 35);
+  doc.text(`Lugar de recogida: ${recogida}`, 20, 45, {maxWidth:170});
+  doc.text(`Destinatario: ${destinatario}`, 20, 55);
+  doc.text(`Tipo de entrega: ${tipoEntrega}`, 20, 65);
+  if (direccionEntrega) doc.text(`Dirección de entrega: ${direccionEntrega}`, 20, 75, {maxWidth:170});
+  doc.text(`Peso: ${peso} kg`, 20, 90);
+  doc.text(`Tamaño: ${tamano}`, 20, 100);
+  doc.text(`Tipo de pago: ${tipoPago}`, 20, 110);
+
+  if (tipoPago === "tarjeta") {
+    const ultimos = document.getElementById('numeroTarjeta').value.slice(-4);
+    doc.text(`Nombre en tarjeta: ${document.getElementById('nombreTarjeta').value}`, 20, 120);
+    doc.text(`Número de tarjeta: **** **** **** ${ultimos}`, 20, 130);
+    doc.text(`Expira: ${document.getElementById('fechaExp').value}`, 20, 140);
+  } else {
+    doc.text("Pago confirmado por QR", 20, 120);
+  }
+
+  doc.text("Gracias por su envío.", 20, 160);
+  doc.save(`Entrega_${Date.now()}.pdf`);
+
+  alert("✅ Solicitud enviada y PDF generado correctamente");
+});
+</script>
+
+
+
+  <!-- FOOTER -->
+  <footer class="bg-azul text-white text-center py-4">
+  <p class="mb-2">&copy; 2025 Imperial Cargo Express - Todos los derechos reservados</p>
+  <div>
+    <a href="https://www.facebook.com/TransImperialCargo/?locale=es_LA" target="_blank" class="text-white me-3">
+      <i class="fab fa-facebook fa-lg"></i>
+    </a>
+    <a href="#" class="text-white me-3">
+  </div>
+</footer>
+
+
+  <!-- Bootstrap JS -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js" integrity="sha384-FKyoEForCGlyvwx9Hj09JcYn3nv7wiPVlz7YYwJrWVcXK/BmnVDxM+D2scQbITxI" crossorigin="anonymous"></script>
+  <!-- Leaflet JS -->
+  <script src="https://unpkg.com/leaflet/dist/leaflet.js"></script>
+  <script>
+    // Inicializar mapa
+    var map = L.map("map").setView([-17.3936, -66.1568], 6);
+    L.tileLayer("https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png", {
+      attribution: '© OpenStreetMap contributors'
+    }).addTo(map);
+
+    // Sucursales
+    var sucursales = [
+      { ciudad: "Oruro", direccion: "Av. 6 de Agosto No. 648", coords: [-17.9629794, -67.1064656] },
+      { ciudad: "Cochabamba", direccion: "Av. La Plata No. 361", coords: [-17.3906007, -66.1781628] },
+      { ciudad: "La Paz", direccion: "Terminal de Buses Caseta 7b", coords: [-16.4886653, -68.1406460] },
+      { ciudad: "El Alto", direccion: "Terminal Metropolitana", coords: [-16.5192238, -68.1761584] }
+    ];
+
+    sucursales.forEach(function(sucursal) {
+      var marker = L.marker(sucursal.coords).addTo(map);
+      marker.bindPopup(`<b>${sucursal.ciudad}</b><br>${sucursal.direccion}`);
+      marker.on("click", function () {
+        map.setView(sucursal.coords, 16, { animate: true });
+        marker.openPopup();
+      });
+    });
+
+    // Mostrar campos de pago
+    function mostrarCamposPago() {
+      const tipoPago = document.getElementById("tipoPago").value;
+      document.getElementById("pagoTarjeta").style.display = (tipoPago === "tarjeta") ? "block" : "none";
+      document.getElementById("pagoQR").style.display = (tipoPago === "qr") ? "block" : "none";
+    }
+  </script>
+</body>
+</html>

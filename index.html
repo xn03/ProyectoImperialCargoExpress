@@ -1,0 +1,329 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Imperial Cargo Express</title>
+  
+  <!--  -->
+  <!-- <link href="node_modules/bootstrap/dist/css/bootstrap.min.css" rel="stylesheet" /> -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB" crossorigin="anonymous">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+
+  <!-- Estilos internos -->
+  <style>
+    :root {
+      --color-azul: #004080;
+      --color-naranja: #ff8000;
+      --color-gris-claro: #ffe797;
+      --color-blanco: #ffffff;
+    }
+
+    body {
+      font-family: Arial, sans-serif;
+      background-color: var(--color-gris-claro);
+      margin: 0;
+      padding: 0;
+    }
+
+    /* Navbar */
+    .bg-azul {
+      background-color: var(--color-azul) !important;
+    }
+    .text-naranja {
+      color: var(--color-naranja) !important;
+    }
+    .navbar .nav-link {
+      color: var(--color-blanco) !important;
+      transition: 0.3s;
+    }
+    .navbar .nav-link:hover,
+    .navbar .nav-link.active {
+      color: var(--color-naranja) !important;
+    }
+
+    /* Hero */
+    .hero {
+      height: 90vh;
+      background: url('imagen/hero.jpg') center/cover no-repeat;
+      position: relative;
+      color: var(--color-azul);
+    }
+    .hero::before {
+      content: "";
+      position: absolute;
+      top: 0; left: 0;
+      width: 100%; height: 100%;
+      background: rgba(0,0,0,0.5);
+    }
+    .hero .content {
+      position: relative;
+      z-index: 1;
+    }
+    /* Fuente moderna */
+body {
+  font-family: 'Poppins', Arial, sans-serif;
+}
+
+/* Título principal */
+.hero-title {
+  font-size: 3rem;
+  font-weight: 800;
+  color: var(--color-naranja);     
+  text-shadow: 2px 2px 8px rgba(0,0,0,0.8); 
+  letter-spacing: 1px;
+  text-transform: uppercase;       
+}
+
+
+/* Subtítulo */
+.hero-subtitle {
+  font-size: 1.3rem;
+  font-weight: 500;
+  color: #ffffff;
+  text-shadow: 1px 1px 6px rgba(0,0,0,0.8);
+}
+
+/* Ajustes responsivos */
+
+
+
+
+@media (max-width: 768px) {
+  .hero-title {
+    font-size: 2rem;
+  }
+  .hero-subtitle {
+    font-size: 1rem;
+  }
+}
+
+  .hero {
+    height: 100vh;
+    min-height: 500px; 
+    overflow: hidden;
+  }
+
+    /* Botones */
+    .btn-naranja {
+      background-color: var(--color-naranja);
+      border: none;
+      transition: background 0.3s;
+    }
+    .btn-naranja:hover {
+      background-color: #e67300;
+    }
+
+    /* Servicios */
+    .servicio-card {
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+    }
+    .servicio-card:hover {
+      transform: scale(1.05);
+      box-shadow: 0 6px 20px rgba(0,0,0,0.15);
+    }
+
+    /* Footer */
+    footer a:hover {
+      color: var(--color-naranja) !important;
+    }
+  </style>
+</head>
+<body>
+<nav class="navbar navbar-expand-lg navbar-dark bg-azul shadow fixed-top">
+  <!-- NAVBAR -->
+  <nav class="navbar navbar-expand-lg navbar-dark bg-azul shadow">
+    <div class="container">
+      <a class="navbar-brand d-flex align-items-center fw-bold text-naranja" href="index.html">
+        <img src="imagen/logo.jpg" alt="Logo Imperial Cargo Express" width="60" height="60" class="me-2 rounded-circle">
+        Imperial Cargo Express
+      </a>
+
+      <!-- Botón menú móvil -->
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+
+      <!-- Links -->
+      <div class="collapse navbar-collapse" id="navbarNav">
+        <ul class="navbar-nav ms-auto">
+          <li class="nav-item"><a class="nav-link active" href="index.html">Inicio</a></li>
+          <li class="nav-item"><a class="nav-link" href="envios.html">Envío de Encomiendas</a></li>
+          <li class="nav-item"><a class="nav-link" href="buses.html">Transporte de Pasajeros</a></li>
+          <li class="nav-item"><a class="nav-link" href="domicilio.html">Entrega a Domicilio</a></li>
+          <li class="nav-item"><a class="nav-link" href="#contacto">Contacto</a></li>
+        </ul>
+      </div>
+    </div>
+  </nav>
+</nav>
+  <!-- HERO -->
+<section class="hero position-relative d-flex align-items-center justify-content-center text-center">
+  
+  <!-- Carrusel de imágenes -->
+  <div id="heroCarousel" class="carousel slide carousel-fade w-100 h-100 position-absolute top-0 start-0" data-bs-ride="carousel">
+    <div class="carousel-inner h-100">
+      <div class="carousel-item active h-100">
+        <img src="imagen/imagen1pr.jpeg" class="d-block w-100 h-100 hero-img" alt="Hero 1">
+      </div>
+      <div class="carousel-item h-100">
+        <img src="imagen/imagen2.jpeg" class="d-block w-100 h-100 hero-img" alt="Hero 2">
+      </div>
+      <div class="carousel-item h-100">
+        <img src="imagen/imagen3.jpeg" class="d-block w-100 h-100 hero-img" alt="Hero 3">
+      </div>
+    </div>
+  </div>
+
+  <div class="overlay position-absolute top-0 start-0 w-100 h-100"></div>
+
+  <!-- Contenido HERO -->
+  <div class="content position-relative text-white px-3">
+    <h1 class="fw-bold">Transporte y Envíos Seguros</h1>
+    <p class="lead">Desde Oruro para toda Bolivia</p>
+    <a href="envios.html" class="btn btn-naranja btn-lg me-2">Haz tu envío</a>
+    <a href="buses.html" class="btn btn-outline-light btn-lg">Reserva tu viaje</a>
+  </div>
+</section>
+
+<style>
+  /* Ajuste de las imágenes */
+  .hero-img {
+    object-fit: cover;
+    object-position: center;
+  }
+  .hero .overlay {
+    background: rgba(0, 0, 0, 0.4);
+  }
+  .hero .content {
+    z-index: 2;
+  }
+  @media (max-width: 768px) {
+    .hero {
+      height: 80vh;
+    }
+    .hero .content h1 {
+      font-size: 1.8rem;
+    }
+    .hero .content p {
+      font-size: 1rem;
+    }
+  }
+</style>
+
+  <!-- QUIÉNES SOMOS -->
+  <section id="quienes" class="container my-5">
+    <h2 class="text-center text-azul fw-bold mb-4">Quiénes Somos</h2>
+    <p class="text-center">
+      En <span class="fw-bold text-naranja">Imperial Cargo Express</span> somos una agencia de transporte de pasajeros y encomiendas,
+      especializada en envíos nacionales y departamentales. Nuestro compromiso es entregar tu paquete de forma segura y rápida,
+      incluso directamente en el domicilio del destinatario.
+    </p>
+  </section>
+
+  <!-- SERVICIOS -->
+  <section id="servicios" class="container my-5">
+    <h2 class="text-center text-azul fw-bold mb-4">Nuestros Servicios</h2>
+    <div class="row text-center">
+      <div class="col-md-4 mb-3">
+        <a href="buses.html" class="text-decoration-none text-dark">
+          <div class="card servicio-card border-0 shadow h-100">
+            <div class="card-body">
+              <i class="fa-solid fa-bus fa-3x text-naranja mb-3"></i>
+              <h5 class="fw-bold">Transporte de Pasajeros</h5>
+              <p>Viajes cómodos y seguros a nivel nacional.</p>
+            </div>
+          </div>
+        </a>
+      </div>
+      <div class="col-md-4 mb-3">
+        <a href="envios.html" class="text-decoration-none text-dark">
+          <div class="card servicio-card border-0 shadow h-100">
+            <div class="card-body">
+              <i class="fa-solid fa-box fa-3x text-naranja mb-3"></i>
+              <h5 class="fw-bold">Envío de Encomiendas</h5>
+              <p>Entregas rápidas y seguras a nivel nacional y local.</p>
+            </div>
+          </div>
+        </a>
+      </div>
+      <div class="col-md-4 mb-3">
+        <a href="domicilio.html" class="text-decoration-none text-dark">
+          <div class="card servicio-card border-0 shadow h-100">
+            <div class="card-body">
+              <i class="fa-solid fa-truck fa-3x text-naranja mb-3"></i>
+              <h5 class="fw-bold">Entrega a Domicilio</h5>
+              <p>Recogemos y entregamos tu paquete directamente en casa.</p>
+            </div>
+          </div>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- TESTIMONIOS -->
+  <section id="testimonios" class="bg-light py-5">
+    <div class="container">
+      <h2 class="text-center text-azul fw-bold mb-4">Testimonios</h2>
+      <div class="row">
+        <div class="col-md-4">
+          <div class="card border-0 shadow-sm p-3 h-100">
+            <p>“Excelente servicio, mi paquete llegó puntual y en perfectas condiciones.”</p>
+            <h6 class="fw-bold text-naranja">— Juan Pérez</h6>
+          </div>
+        </div>
+        <div class="col-md-4">
+          <div class="card border-0 shadow-sm p-3 h-100">
+            <p>“Viajar con Imperial Cargo Express es cómodo y seguro. ¡Muy recomendado!”</p>
+            <h6 class="fw-bold text-naranja">— María López</h6>
+          </div>
+        </div>
+        <div class="col-md-4">
+          <div class="card border-0 shadow-sm p-3 h-100">
+            <p>“La entrega a domicilio me ahorró mucho tiempo, excelente atención.”</p>
+            <h6 class="fw-bold text-naranja">— Carlos Gómez</h6>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CONTACTO -->
+  <section id="contacto" class="py-5">
+    <div class="container">
+      <h2 class="text-center text-azul fw-bold mb-4">Contáctanos</h2>
+      <form class="p-4 border rounded bg-white shadow">
+        <div class="mb-3">
+          <label class="form-label">Nombre</label>
+          <input type="text" class="form-control" placeholder="Tu nombre">
+        </div>
+        <div class="mb-3">
+          <label class="form-label">Correo electrónico</label>
+          <input type="email" class="form-control" placeholder="ejemplo@email.com">
+        </div>
+        <div class="mb-3">
+          <label class="form-label">Mensaje</label>
+          <textarea class="form-control" rows="4" placeholder="Escribe tu mensaje..."></textarea>
+        </div>
+        <button type="submit" class="btn btn-naranja text-white">Enviar</button>
+      </form>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+<footer class="bg-azul text-white text-center py-4">
+  <p class="mb-2">&copy; 2025 Imperial Cargo Express - Todos los derechos reservados</p>
+  <div>
+    <a href="https://www.facebook.com/TransImperialCargo/?locale=es_LA" target="_blank" class="text-white me-3">
+      <i class="fab fa-facebook fa-lg"></i>
+    </a>
+    <a href="#" class="text-white me-3">
+  </div>
+</footer>
+
+  <!-- Bootstrap JS -->
+   <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js" integrity="sha384-FKyoEForCGlyvwx9Hj09JcYn3nv7wiPVlz7YYwJrWVcXK/BmnVDxM+D2scQbITxI" crossorigin="anonymous"></script>
+  <!-- <script src="node_modules/bootstrap/dist/js/bootstrap.bundle.min.js"></script> -->
+</body>
+</html>
